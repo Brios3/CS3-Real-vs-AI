@@ -1,4 +1,4 @@
-# ResNet50 Deepfake Detection — Output
+# ResNet50 AI Detection Output
 
 This folder contains the supplied model results in the same style as the referenced repository’s `Output` directory.
 
