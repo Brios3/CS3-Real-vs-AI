@@ -46,21 +46,12 @@ Hook_Document.pdf               # Case study motivation and introduction
 Rubric.pdf                      # Grading criteria and project guidelines
 REFERENCES.md                   # Key readings to get you started
 data/
-    Data_Appendix.md            # Dataset details
     BFree_images_600.csv        # Labels and sources for the 600 images
     BFree_images_600/           # The 600 selected images (290 real, 310 AI-generated)
-    BFree_Original/
-        BFree_viral_images.csv  # Labels and sources for the original 1,100 images
         DataRetrieval.md        # How to obtain the original dataset
 scripts/
-    01_ImageDownload.py         # Download images from the B-Free list
-    02_RemoveImages.py          # Remove unavailable or unreadable images
-    03_Cleaning.py              # Clean the downloaded data
-    04_Selecting600.py          # Select the 600-image subset
-    05_Resizing.py              # Resize images to 224 x 224
-    06_UpdateCSV.py             # Update the CSV to match the final images
     resnet_model.py             # ResNet50 modeling and evaluation
-supplemental_materials/         # Reading summaries with links to the full text
+supplemental_materials/         # Articles with links to the full text
     The_Harmful_Effects_of_AI.md
     Binary_Image_Classification_ResNet50.md
     Transfer_Learning_TensorFlow.md
