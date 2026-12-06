@@ -8,14 +8,14 @@ Your campus news team wants to know whether an image detector could help flag qu
 
 1. Consult the Hook Document (`Hook_Document.pdf`).
 2. Consult the Rubric (`Rubric.pdf`) to understand the case study goals and submission requirements.
-3. Review the readings in the `supplemental_materials/` folder. Consider reading them in this order: "Binary Image Classification Using ResNet50" -> "A Bias-Free Training Paradigm for More General AI-Generated Image Detection" -> "The Harmful Effects of Artificial Intelligence".
+3. Review the readings in the `supplemental_materials/` folder. Each file has a short summary and a link to the full text. Consider reading them in this order: "The Harmful Effects of Artificial Intelligence" -> "Binary Image Classification Using ResNet50" -> "Transfer Learning and Fine-Tuning" -> "Classification: Accuracy, Recall, Precision, and Related Metrics" -> "What Is Data Leakage in Machine Learning?" -> the B-Free paper.
 4. After completing the readings, review the format of the data.
 5. Once you are familiar with the structure of the data, consult the `scripts/` folder to begin.
 
 ## FAQs
 
 **Where do I find the data?**
-The data for this assignment is in the `data/` folder. The image files are in `data/BFree_images_600/` and the labels and sources are in `data/BFree_images_600.csv`. The subset contains 600 images: 290 real and 310 AI-generated.
+Everything you need is in the `data/` folder. The 600 images are in `data/BFree_images_600/` and their labels and sources are in `data/BFree_images_600.csv`. The subset contains 290 real and 310 AI-generated images.
 
 **What is a high-level overview of what I am doing?**
 You will examine an image classifier and the evidence behind it. The detector is built on the pretrained ResNet50 model, which uses transfer learning so you do not have to build a neural network from scratch. You will look at how the images were selected and split, how the results were produced, and what the numbers do and do not show. Then you will write a short recommendation for the editor. The Rubric has the full details.
@@ -27,7 +27,12 @@ No. The existing results are in the `output/` folder. The modeling script is in 
 Not necessarily. Neural network training involves randomness, so results can differ between runs. Part of your job is deciding what that means for how much to trust a single reported number.
 
 **Where can I source the original data?**
-The images come from the B-Free dataset, which contains authentic and AI-generated images that have circulated online. Instructions for obtaining the full original set of 1,100 images are here: https://github.com/grip-unina/B-Free/blob/main/README.md. You do not need to download the original dataset. The 600-image subset you need is already preprocessed and stored in the `data/` folder. If you want more of a challenge, the original image list is in `data/BFree_Original/BFree_viral_images.csv`, but this is not required.
+The images come from the B-Free dataset, which contains authentic and AI-generated images that have circulated online.
+- Original image list (CSV of labels and sources for 1,100 images): [BFree_viral_images.csv](https://1drv.ms/x/c/0d5d38a0ff3deff8/IQAY_fKMFnDsR4bT0m1UWcaGAUuraGveRiW6AO9caVCCQuY?e=eXV2JL). A copy is also in `data/BFree_Original/`.
+- B-Free viral images dataset (where the images come from): https://github.com/grip-unina/B-Free/blob/main/viral_images_dataset/
+- Instructions for downloading the original images: https://github.com/grip-unina/B-Free/blob/main/README.md (also summarized in `data/BFree_Original/DataRetrieval.md`).
+
+You do not need to download the original dataset. The 600-image subset is already preprocessed and stored in the `data/` folder. If you want more of a challenge, you are welcome to start from the original list, but this is not required.
 
 **What do the data look like?**
 `BFree_images_600.csv` lists each image, its label (real or AI-generated), and its source. The images have been cleaned, resized to 224 x 224 pixels, and checked for unreadable files. See `data/Data_Appendix.md` for column descriptions.
@@ -55,10 +60,13 @@ scripts/
     05_Resizing.py              # Resize images to 224 x 224
     06_UpdateCSV.py             # Update the CSV to match the final images
     resnet_model.py             # ResNet50 modeling and evaluation
-supplemental_materials/
-    Binary_Image_Classification_ResNet50.pdf
-    B-Free_Bias-Free_Training_Paradigm.pdf
-    Harmful_Effects_of_AI.pdf
+supplemental_materials/         # Reading summaries with links to the full text
+    The_Harmful_Effects_of_AI.md
+    Binary_Image_Classification_ResNet50.md
+    Transfer_Learning_TensorFlow.md
+    Classification_Metrics_Google.md
+    What_is_Data_Leakage_IBM.md
+    B-Free_Bias-Free_Training_Paradigm.md
 output/
     README.md                   # Describes each output file
     (training and validation graphs, metrics, confusion matrix)
@@ -78,6 +86,21 @@ This case study was built with Python 3.13 in Visual Studio Code on Windows 11 a
 | scikit-learn | 1.9.1 | compute precision, recall, F1-score and confusion matrices |
 | seaborn | 0.13.2 | create plots |
 
+## Readings
+
+All readings are in `supplemental_materials/` as short summaries with links to the full text.
+
+| Reading | Why read it |
+|---|---|
+| The Harmful Effects of Artificial Intelligence | Why detecting AI-generated images matters |
+| Binary Image Classification Using ResNet50 | How a ResNet50 classifier is set up (explainer) |
+| Transfer Learning and Fine-Tuning | What "pretrained model" really means |
+| Classification: Accuracy, Recall, Precision, and Related Metrics | How to read the detector's scores |
+| What Is Data Leakage in Machine Learning? | Why a good score can be misleading |
+| A Bias-Free Training Paradigm for More General AI-Generated Image Detection | Why detectors struggle outside the lab (technical article) |
+
+See `REFERENCES.md` for full citations.
+
 ## Reproducing the Analysis (Optional)
 
 1. Clone or download this repository and open the project folder in Visual Studio Code.
@@ -87,13 +110,5 @@ This case study was built with Python 3.13 in Visual Studio Code on Windows 11 a
 5. Check that results are saved in the `output/` folder.
 
 You do not need to run the `01` to `06` scripts. They document how the 600-image subset was created.
-
-## References
-
-See `REFERENCES.md` for the full list. Key readings:
-
-1. Guillaro, F., Zingarini, G., Usman, B., Sud, A., Cozzolino, D., & Verdoliva, L. (2025). A bias-free training paradigm for more general AI-generated image detection. *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, 18685-18694. https://doi.org/10.1109/CVPR52734.2025.01741
-2. Rehman, H. U. (2024, February 5). Binary image classification using ResNet50. *Medium*. https://medium.com/@habibeternal/binary-image-classification-using-resnet50-743166d67647
-3. Arevalo, R. (2026, November 6). The harmful effects of artificial intelligence. *University of California Alianza MX*. https://alianzamx.universityofcalifornia.edu/the-harmful-effects-of-artificial-intelligence/
 
 *For second-year UVA students. Educational evaluation, not a deployment claim.*
