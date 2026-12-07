@@ -15,13 +15,13 @@ Your campus news team wants to know whether an image detector could help flag qu
 ## FAQs
 
 **Where do I find the data?**
-Everything you need is in the `data/` folder. The 600 images are in `data/BFree_images_600/` and their labels and sources are in `data/BFree_images_600.csv`. The subset contains 290 real and 310 AI-generated images.
+Everything you need is in the `Data/` folder. The 600 images are in `data/BFree_images_600/` and their labels and sources are in `Data/BFree_images_600.csv`. The subset contains 290 real and 310 AI-generated images.
 
 **What is a high-level overview of what I am doing?**
 You will examine an image classifier and the evidence behind it. The detector is built on the pretrained ResNet50 model, which uses transfer learning so you do not have to build a neural network from scratch. You will look at how the images were selected and split, how the results were produced, and what the numbers do and do not show. Then you will write a short recommendation for the editor. The Rubric has the full details.
 
 **Do I have to retrain the model?**
-No. The existing results are in the `output/` folder. The modeling script is in `scripts/` if you want to run it yourself.
+No. The existing results are in the `Output/` folder. The modeling script is in `scripts/` if you want to run it yourself.
 
 **Will I get the same results if I rerun the model?**
 Not necessarily. Neural network training involves randomness, so results can differ between runs. Part of your job is deciding what that means for how much to trust a single reported number.
@@ -79,7 +79,7 @@ This case study was built with Python 3.13 in Visual Studio Code on Windows 11 a
 
 ## Readings
 
-All readings are in `supplemental_materials/` as short summaries with links to the full text.
+All readings are in `Supplemental Materials/` as short summaries with links to the full text.
 
 | Reading | Why read it |
 |---|---|
@@ -100,6 +100,4 @@ See `REFERENCES.md` for full citations.
 4. Run `scripts/resnet_model.py`.
 5. Check that results are saved in the `output/` folder.
 
-You do not need to run the `01` to `06` scripts. They document how the 600-image subset was created.
 
-*For second-year UVA students. Educational evaluation, not a deployment claim.*
