@@ -26,14 +26,6 @@ No. The existing results are in the `Output/` folder. The modeling script is in 
 **Will I get the same results if I rerun the model?**
 Not necessarily. Neural network training involves randomness, so results can differ between runs. Part of your job is deciding what that means for how much to trust a single reported number.
 
-**Where can I source the original data?**
-The images come from the B-Free dataset, which contains authentic and AI-generated images that have circulated online.
-- Original image list (CSV of labels and sources for 1,100 images): [BFree_viral_images.csv](https://1drv.ms/x/c/0d5d38a0ff3deff8/IQAY_fKMFnDsR4bT0m1UWcaGAUuraGveRiW6AO9caVCCQuY?e=eXV2JL).
-- B-Free viral images dataset (where the images come from): https://github.com/grip-unina/B-Free/blob/main/viral_images_dataset/
-- Instructions for downloading the original images: https://github.com/grip-unina/B-Free/blob/main/README.md (also summarized in `data/BFree_Original/DataRetrieval.md`).
-
-You do not need to download the original dataset. The 600-image subset is already preprocessed and stored in the `data/` folder. If you want more of a challenge, you are welcome to start from the original list, but this is not required.
-
 **What do the data look like?**
 `BFree_images_600.csv` lists each image, its label (real or AI-generated), and its source. The images have been cleaned, resized to 224 x 224 pixels, and checked for unreadable files. See `data/Data_Appendix.md` for column descriptions.
 
