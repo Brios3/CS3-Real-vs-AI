@@ -28,7 +28,7 @@ Not necessarily. Neural network training involves randomness, so results can dif
 
 **Where can I source the original data?**
 The images come from the B-Free dataset, which contains authentic and AI-generated images that have circulated online.
-- Original image list (CSV of labels and sources for 1,100 images): [BFree_viral_images.csv](https://1drv.ms/x/c/0d5d38a0ff3deff8/IQAY_fKMFnDsR4bT0m1UWcaGAUuraGveRiW6AO9caVCCQuY?e=eXV2JL). A copy is also in `data/BFree_Original/`.
+- Original image list (CSV of labels and sources for 1,100 images): [BFree_viral_images.csv](https://1drv.ms/x/c/0d5d38a0ff3deff8/IQAY_fKMFnDsR4bT0m1UWcaGAUuraGveRiW6AO9caVCCQuY?e=eXV2JL).
 - B-Free viral images dataset (where the images come from): https://github.com/grip-unina/B-Free/blob/main/viral_images_dataset/
 - Instructions for downloading the original images: https://github.com/grip-unina/B-Free/blob/main/README.md (also summarized in `data/BFree_Original/DataRetrieval.md`).
 
