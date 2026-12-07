@@ -6,7 +6,7 @@ Your campus news team wants to know whether an image detector could help flag qu
 
 ## Getting Started
 
-1. Consult the Hook Document (`Hook_Document.pdf`).
+1. Consult the Hook Document (`Hook Document.pdf`).
 2. Consult the Rubric (`Rubric.pdf`) to understand the case study goals and submission requirements.
 3. Review the readings in the `supplemental_materials/` folder. Each file has a short summary and a link to the full text. Consider reading them in this order: "The Harmful Effects of Artificial Intelligence" -> "Binary Image Classification Using ResNet50" -> "Transfer Learning and Fine-Tuning" -> "Classification: Accuracy, Recall, Precision, and Related Metrics" -> "What Is Data Leakage in Machine Learning?" -> the B-Free paper.
 4. After completing the readings, review the format of the data.
